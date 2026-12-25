@@ -2,9 +2,9 @@
 
 A local classical computer-vision and GUI screen-automation (RPA) experiment in Python for a 5-layer 144-slot Turtle Mahjong layout. It **automatically locates** the board panel with zero manual corner clicks via multi-scale static UI anchor matching, projects the 3D pyramid grid, matches free tiles with shadow-masked weighted CIE-Lab perceptual similarity, ranks moves via an in-memory lookahead heuristic with explicit `score_breakdown`, and optionally dispatches clicks under a 3-layer fail-safe architecture.
 
-![3D Mahjong CV pipeline live detection and lookahead preview](assets/board_detection_preview.png)
+![3D Mahjong CV live screen-automation demo](assets/demo.gif)
 
-*Zero-click detection, shadow-masked CIE-Lab matching, and lookahead ranking executed offline on [assets/sample_board.png](assets/sample_board.png).*
+*Live zero-click auto-detection, always-on-top explainer HUD, and full 144-tile clear (`1080x558`, `19.0 s` at `3.0x` timelapse, `12.5 fps`, `3.06 MB`) - [Full real-time 30 fps HD MP4](assets/demo.mp4) (`1440x744`, `57.0 s`, `1.73 MB`).*
 
 ---
 
@@ -99,9 +99,15 @@ python scripts/generate_pipeline_visual.py
 - Maps each winning slot to an unoccluded interior click coordinate (`tile_click_screen`), dispatches via Win32 `SendInput` wrapped in `finally: safe_release_mouse()`, verifies disappearance (`face MAD > 15` or `tile_present() == False`), and waits for `2` consecutive low-difference frames (`MAD < 3.5`) before reading the next state.
 - Blacklists unverified pairs, recalibrates after `3` consecutive misses, and enforces **3 independent fail-safe layers**: `F6` Pause/Resume, `Esc` global killswitch (`<= 50 ms` slice polling), and `pyautogui.FAILSAFE` 4-corner abort plus `> 40 px` human mouse-takeover yield (`1.5 s`).
 
-### Combined 4K Pipeline Overview
+### Compact 2-Panel Preview & Combined 4K Overview
+
+![3D Mahjong CV pipeline live detection and lookahead preview](assets/board_detection_preview.png)
 
 ![Combined 3840x2160 overview of all 6 pipeline stages](assets/pipeline_overview_4k.png)
+
+### Live Automation Demo
+
+[Watch full real-time cropped HD recording (MP4)](assets/demo.mp4) *(`1440x744`, `57.0 s`, `30 fps`, muted, `1.73 MB` - raw uncropped capture excluded via `.gitignore`).*
 
 ---
 
@@ -146,6 +152,8 @@ All figures below were measured directly offline on [assets/sample_board.png](as
 │   ├── restart_btn.png        # Static UI anchor
 │   └── tiles/                 # 13 clean, unoccluded, non-duplicate reference tiles
 ├── assets/
+│   ├── demo.gif                       # Crisp 1080x558 inline README demo (3.06 MB)
+│   ├── demo.mp4                       # Real-time cropped HD recording (1.73 MB)
 │   ├── sample_board.png               # Clean privacy-safe sample crop (1121x742)
 │   ├── board_detection_preview.png    # Compact 2-panel hero preview (1600x740)
 │   ├── pipeline_overview_4k.png       # Combined 3840x2160 poster

@@ -51,7 +51,7 @@ Engineering audit conducted before publishing this 5-layer tile-matching compute
 | Per-stage `1920x1080` dark-card PNGs (`assets/stages/`) | **Fixed** | Generated deterministically by `scripts/generate_pipeline_visual.py` from live offline execution on `assets/sample_board.png`. |
 | Combined `3840x2160` poster (`assets/pipeline_overview_4k.png`) | **Fixed** | Stitched cleanly from all 6 stage PNGs and visually inspected. |
 | Compact 2-panel hero preview (`assets/board_detection_preview.png`) | **Fixed** | Clean unannotated board overlay + symbolic cluster summary. |
-| Live desktop screen recording (`assets/demo.gif`) | **Optional** | Not provided yet; pipeline is ready to crop and convert via `ffmpeg` if dropped into `assets/`. |
+| Live desktop screen recording (`assets/demo.gif`, `assets/demo.mp4`) | **Fixed** | Trimmed (`8.5-65.5 s`), cropped (`1440x744`, zero PII/chrome/badges), muted (`demo.mp4`, `1.73 MB`), and exported as `1080x558` `3.0x` palette GIF (`demo.gif`, `19.0 s`, `3.06 MB`). Raw capture archived in gitignored `_legacy_backup/`. |
 
 ---
 
