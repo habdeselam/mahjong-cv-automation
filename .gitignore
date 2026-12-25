@@ -1,0 +1,30 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local secrets & per-machine calibration
+.env
+settings.json
+
+# Pre-refactor local archive (not for version control)
+_legacy_backup/
+
+# Logs, debug dumps & raw captures
+logs/
+*.log
+debug/
+raw_captures/
+debug_preview.png
+test_preview_*.png
+*.tmp
+
+# OS metadata
+.DS_Store
+Thumbs.db

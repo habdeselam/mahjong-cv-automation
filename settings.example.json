@@ -1,0 +1,12 @@
+{
+    "panel_rect": null,
+    "window_title_keywords": [],
+    "speed_preset": "fast",
+    "auto_stabilize": true,
+    "auto_start_modal": true,
+    "auto_restart_on_clear": false,
+    "human_yield_enabled": true,
+    "always_on_top": true,
+    "hotkey_toggle": "f6",
+    "hotkey_stop": "esc"
+}
